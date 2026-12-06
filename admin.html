@@ -1,2 +1,81 @@
 
-‏Commit changes...
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLACK MONEY ADMIN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080910;color:#fff;font-family:Arial}
+header{padding:24px;background:#171020;border-bottom:1px solid #7950a8}
+h1{color:#c49aff;margin:0}
+main{padding:18px;max-width:850px;margin:auto}
+h2{color:#c49aff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#171923;border:1px solid #49365e;border-radius:14px;padding:20px}
+.num{font-size:28px;color:#c49aff;margin-top:12px}
+input{width:100%;padding:14px;background:#090b12;color:white;border:1px solid #65468a;border-radius:8px;margin:8px 0}
+button{padding:12px 18px;background:#7846b5;color:white;border:0;border-radius:8px;margin:5px}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+td,th{text-align:right;padding:12px;border-bottom:1px solid #444}
+.note{color:#aaa;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>BLACK MONEY</h1>
+<p>ADMIN CONTROL PANEL</p>
+</header>
+<main>
+<h2>لوحة تحكم المدير</h2>
+<div class="grid">
+<div class="card">عدد الأعضاء<div class="num" id="count">0</div></div>
+<div class="card">الأرباح<div class="num">$0.00</div></div>
+<div class="card">طلبات السحب<div class="num">0</div></div>
+<div class="card">التسجيلات<div class="num">0</div></div>
+</div>
+
+<h2>إدارة الأعضاء</h2>
+<div class="card">
+<input id="name" placeholder="اسم العضو">
+<button onclick="add()">إضافة عضو تجريبي</button>
+<table>
+<thead><tr><th>العضو</th><th>الحالة</th></tr></thead>
+<tbody id="members"></tbody>
+</table>
+</div>
+
+<h2>إدارة السحب</h2>
+<div class="card">
+<p>طريقة السحب: USDT TRC20</p>
+<p>لا توجد طلبات سحب حالياً.</p>
+</div>
+
+<h2>إعدادات الموقع</h2>
+<div class="card">
+<p>اسم الموقع: BLACK MONEY</p>
+<p>العملة: USDT</p>
+<p>نظام الربح: الإحالات والعروض</p>
+</div>
+<p class="note">نسخة تجريبية - تحتاج قاعدة بيانات وصلاحيات مدير لتفعيل الإدارة الحقيقية.</p>
+</main>
+<script>
+function add(){
+let input=document.getElementById('name');
+let n=input.value.trim();
+if(!n){alert('اكتب اسم العضو');return}
+let tr=document.createElement('tr');
+let td1=document.createElement('td');
+let td2=document.createElement('td');
+td1.textContent=n;
+td2.textContent='تجريبي';
+tr.append(td1,td2);
+document.getElementById('members').appendChild(tr);
+document.getElementById('count').textContent=
+document.getElementById('members').rows.length;
+input.value='';
+}
+</script>
+</body>
+</html>
